@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package handshake;
+
+service HandshakeService {
+  rpc TakeHomeHandshake (HandshakeRequest) returns (HandshakeResponse);
+}
+
+message HandshakeRequest {
+  string candidate_id = 1;
+  string name         = 2;
+  string email        = 3;
+  bool   acknowledge  = 4;
+}
+
+message HandshakeResponse {
+  bool   success      = 1;
+  string message      = 2;
+  string candidate_id = 3;
+  bool   persisted    = 4;
+}
